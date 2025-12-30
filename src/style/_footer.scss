@@ -1,0 +1,108 @@
+.footer {
+    padding: 20px;
+
+    @include lg {
+        
+    }
+
+    &__container {
+        display: grid;
+        grid-template-rows: auto auto auto auto; // 4 строки для элементов
+        gap: 20px; // отступы между элементами
+        align-items: start;
+        justify-content: start;
+    }
+
+    &__logo {
+        width: 200px;
+        height: 32px;
+        display: flex;
+        align-items: center;
+        margin-top: 60px;
+
+    }
+
+    &__social-list {
+        display: flex;
+        margin-top: 32px;
+        margin-bottom: 52px;
+        width: 88px;
+        height: 36px;
+        gap: 12px;
+        align-items: center;
+        justify-content: start;
+        cursor: pointer;
+    }
+
+    &__developers {
+        line-height: 1.5;
+        font-size: 16px;
+    }
+
+    &__copyright {
+        font-size: 14px;
+        line-height: 1.5;
+        margin-top: 52px;
+    }
+
+    @include md {
+        width: 100%;
+        max-width: 704px;
+        padding: 24px 32px;
+
+        &__container {
+            // 3 колонки: лево | право
+            grid-template-columns: 1fr 1fr;
+            grid-template-rows: auto;
+            gap: 32px;
+            align-items: center;
+
+            // Явно назначаем элементам колонки
+            .footer__logo {
+                justify-self: start;
+            }
+
+            .footer__social-list {
+                justify-self: end;
+            }
+
+            .footer__developers {
+                justify-self: end;
+                text-align: right;
+                font-size: 16px;
+            }
+
+            .footer__copyright {
+                justify-self: start;
+                text-align: center;
+                font-size: 16px;
+            }
+
+            // Чтобы developers и copyright были друг под другом
+            // — достаточно, что они оба в 3-й колонке и идут последовательно
+            // Но нужно, чтобы грид знал, что они занимают разные строки
+            grid-auto-rows: auto;
+            grid-auto-flow: row;
+        }
+
+        &__logo {
+            width: auto;
+            height: 32px; // фиксированная высота для стабильности
+        }
+
+        &__social-list {
+            gap: 16px;
+            width: 48px;
+            height: 48px;
+        }
+
+        &__developers {
+            margin: 0;
+        }
+
+        &__copyright {
+            margin: 0;
+            justify-content: start;
+        }
+    }
+} 

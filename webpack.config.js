@@ -1,7 +1,7 @@
 const path = require('path');
 const HtmlWebpackPlugin = require('html-webpack-plugin');
 const MiniCssExtractPlugin = require('mini-css-extract-plugin');
-// const CopyPlugin = require('copy-webpack-plugin');
+const CopyPlugin = require('copy-webpack-plugin');
 
 const mode = process.env.NODE_ENV || 'development';
 const devMode = mode === 'development';
@@ -31,9 +31,9 @@ module.exports = {
     new MiniCssExtractPlugin({
       filename: '[name].[contenthash].css',
     }),
-    // new CopyPlugin({
-    //   patterns: [{ from: 'static', to: './' }],
-    // }),
+    new CopyPlugin({
+      patterns: [{ from: 'static', to: './' }],
+    }),
   ],
   module: {
     rules: [
@@ -42,6 +42,7 @@ module.exports = {
         loader: 'html-loader',
       },
       {
+        /*
         test: /\.(c|sa|sc)ss$/i,
         use: [
           devMode ? 'style-loader' : MiniCssExtractPlugin.loader,
@@ -64,8 +65,35 @@ module.exports = {
               sourceMap: true,
             },
           },
-        ],
+        ], */
+
+        // Только для .scss
+
+        test: /\.scss$/i,
+        use: [
+          devMode ? 'style-loader' : MiniCssExtractPlugin.loader,
+          'css-loader',
+          'postcss-loader',
+          'group-css-media-queries-loader',
+          'resolve-url-loader',
+          {
+            loader: 'sass-loader',
+            options: { sourceMap: true, api: 'modern' }
+          }
+        ]
       },
+      // Только для .css (Swiper, normalize и др.)
+      {
+        test: /\.css$/i,
+        use: [
+          devMode ? 'style-loader' : MiniCssExtractPlugin.loader,
+          'css-loader',
+          'postcss-loader',
+          'group-css-media-queries-loader'
+          // ❌ НЕТ sass-loader и resolve-url-loader
+        ]
+      },
+
       {
         test: /\.woff2?$/i,
         type: 'asset/resource',
@@ -78,28 +106,28 @@ module.exports = {
         use: devMode
           ? []
           : [
-              {
-                loader: 'image-webpack-loader',
-                options: {
-                  mozjpeg: {
-                    progressive: true,
-                  },
-                  optipng: {
-                    enabled: false,
-                  },
-                  pngquant: {
-                    quality: [0.65, 0.9],
-                    speed: 4,
-                  },
-                  gifsicle: {
-                    interlaced: false,
-                  },
-                  webp: {
-                    quality: 75,
-                  },
+            {
+              loader: 'image-webpack-loader',
+              options: {
+                mozjpeg: {
+                  progressive: true,
+                },
+                optipng: {
+                  enabled: false,
+                },
+                pngquant: {
+                  quality: [0.65, 0.9],
+                  speed: 4,
+                },
+                gifsicle: {
+                  interlaced: false,
+                },
+                webp: {
+                  quality: 75,
                 },
               },
-            ],
+            },
+          ],
         type: 'asset/resource',
       },
       {
